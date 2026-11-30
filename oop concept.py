@@ -38,3 +38,17 @@ class circle:
 
 circle_1 = circle(rad)
 print(circle_1.area())
+
+import math
+
+class circle:
+   def __init__(self ,radius):
+      self.radius = radius
+
+   def perimeter (self):
+      return 2 * math.pi * (self.radius)
+
+rad = int (input('enter the radius:'))
+circle_2 = circle(rad)
+
+print("perimeter of circle:",circle_2.perimeter())
