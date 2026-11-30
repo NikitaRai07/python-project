@@ -96,3 +96,6 @@ class bankaccount:
 account_no = 1000
 balance = 200
 amount = 300
+
+my_account = bankaccount(account_no, balance)
+my_account.deposit(amount)
