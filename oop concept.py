@@ -1,4 +1,4 @@
-class person:
+'''class person:
  dept = "IT"
 
  def __init__ (self,name,age): 
@@ -46,9 +46,53 @@ class circle:
       self.radius = radius
 
    def perimeter (self):
-      return 2 * math.pi * (self.radius)
-
+      return round (2 * math.pi * self.radius,2) # round function
 rad = int (input('enter the radius:'))
 circle_2 = circle(rad)
 
 print("perimeter of circle:",circle_2.perimeter())
+
+class course_info:
+    college_name = "saraswati college of engineering"
+
+    def __init__(self, course_name, number):
+        self.course_name = course_name
+        self.number = number
+
+    def showinfo(self):
+        print(f"my course is {self.course_name} of duration {self.number} at {self.college_name}")
+
+
+my_course = course_info("IT", 4)
+my_course2 = course_info("AIML",22)
+my_course2.showinfo()
+'''
+
+class bankaccount:
+   def __init__(self,account_no,balance):
+      self._account_no = account_no # private variable
+      self.balance = balance
+
+   def deposite (self,amount):
+      self.balance = self.balance + amount
+      print("balance =",self.balance)
+
+account_no = int(input("enter the account no: "))
+balance = float(input("enter the initial balance: "))
+amount = float(input("enter the deposit amount: "))
+
+b1 = bankaccount(account_no, balance)
+b1.deposite(amount)
+
+class bankaccount:
+   def __init__(self,account_no,balance):
+      self._account_no = account_no # private variable
+      self.balance = balance
+
+   def deposite (self,amount):
+      self.balance = self.balance + amount
+      print("balance =",self.balance)
+
+account_no = 1000
+balance = 200
+amount = 300
