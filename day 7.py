@@ -221,3 +221,46 @@ obj1.car_info("BMW")
 obj2 = Truck()
 obj2.info()
 obj2.truck_info('Ford')
+
+
+# Encapsulation example
+
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Marks:", self.marks)
+
+
+class studentmanagementsystem:
+    def __init__(self):
+        self.studentsList = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.studentsList.append(student)
+        return True
+
+    def display_students(self):
+        # if not self.students:
+        #     print("No student records found.")
+        #     return
+
+        for student in self.studentsList:
+            student.display()
+
+
+def main():
+    system = studentmanagementsystem()
+    system.add_student("sid", 1, 85)
+    system.add_student("dom", 2, 30)
+    system.display_students()
+
+
+if __name__ == "__main__":
+    main()
