@@ -29,7 +29,8 @@ print("addition:",c1.add())
 print("Subtraction:",c1.sub())
 print("multiplication:",c1.mul())
 print("division:",c1.div())
-'''
+
+# import math and create a parentclass shape and child class circleto calculate area and perimeter
 
 import math
 
@@ -74,3 +75,28 @@ dog_breed = "Golden Retriever"
 d1 = dog(dog_name, dog_legs, dog_breed)
 print(f"the dog {d1.name} has {d1.no_of_legs} legs and is a {d1.breed}.")
 
+'''
+
+# use super class method
+
+class company:  # parent class
+    def get_company_name(self):
+        print("in parent class company")
+        return "google"
+
+
+class employee(company):  # child class
+    def __init__(self):
+        print("in child class employee")
+
+    def info(self):
+        # calling the super class method using super() function
+        c_name = super().get_company_name()
+        print("abc works at", c_name)
+
+
+# creating object of child class
+e1 = employee()
+e1.info()
+
+        
