@@ -99,4 +99,30 @@ class employee(company):  # child class
 e1 = employee()
 e1.info()
 
-        
+
+# multiple level class inheritance
+
+class vehicle: # base class
+   def __init__(self,name):
+       self.name = name
+       print("in vehicle class")
+
+class car(vehicle):
+    # parent class
+    def __init__(self, name, brand):
+        super().__init__(name)
+        self.brand = brand
+        print("in car class")
+
+class electric_car(car):# child class
+    def __init__(self,name,brand,battery):
+        super().__init__(name,brand)
+        self.battery = battery
+        print("in electric car class")
+
+s_car = electric_car("model s","bmw","100kwh")
+print(s_car.name, s_car.brand, s_car.battery)
+
+
+# multi level class family inheritance
+
