@@ -1,4 +1,5 @@
-'''class person:
+# using class person to print name and age of aa person
+class person:
  dept = "IT"
 
  def __init__ (self,name,age): 
@@ -21,9 +22,7 @@ print(age_p2)
 p_dept = p2.dept
 print(p2.dept)
 
-
-
-
+# creating a class circle to find area and perimeter of circle
 rad = int(input("Enter the radius: "))
 
 class circle:
@@ -66,8 +65,8 @@ class course_info:
 my_course = course_info("IT", 4)
 my_course2 = course_info("AIML",22)
 my_course2.showinfo()
-'''
 
+# create class bankaccount with accountno and balance 
 class bankaccount:
    def __init__(self,account_no,balance):
       self._account_no = account_no # private variable
@@ -84,6 +83,7 @@ amount = float(input("enter the deposit amount: "))
 b1 = bankaccount(account_no, balance)
 b1.deposite(amount)
 
+# mam example
 class bankaccount:
    def __init__(self,account_no,balance):
       self._account_no = account_no # private variable
@@ -93,6 +93,7 @@ class bankaccount:
       self.balance = self.balance + amount
       print("balance =",self.balance)
 
+# account input
 account_no = 1000
 balance = 200
 amount = 300
