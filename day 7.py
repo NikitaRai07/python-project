@@ -54,3 +54,23 @@ radius = float(input("enter the radius of circle:"))
 c1 = circle(radius)
 print("area of circle:", round(c1.cal_area(), 2))# round function is used to round upto 2 value
 print("perimeter of circle: ", round(c1.cal_perimeter(), 2))
+
+# create a parent class animal with attributes name no of legs and child class of dog
+
+class animal:
+    def __init__(self,name,no_of_legs):
+        self.name = name
+        self.no_of_legs = no_of_legs
+
+class dog(animal):
+    def __init__(self,name,no_of_legs,breed):
+        super().__init__(name,no_of_legs)
+        self.breed = breed
+
+dog_name = "Max"
+dog_legs = 4
+dog_breed = "Golden Retriever"
+
+d1 = dog(dog_name, dog_legs, dog_breed)
+print(f"the dog {d1.name} has {d1.no_of_legs} legs and is a {d1.breed}.")
+
