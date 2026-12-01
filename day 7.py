@@ -172,6 +172,7 @@ e.person_info("abc", 30)
 e.company_info("Google", "bkc")
 e.employee_info("Python Programming", 70000)
 '''
+'''
 # hybrid inheritance
 
 class vehicle:    # base class
@@ -222,7 +223,7 @@ obj2 = Truck()
 obj2.info()
 obj2.truck_info('Ford')
 
-
+'''
 # Encapsulation example
 
 class Student:
@@ -235,30 +236,50 @@ class Student:
         print("Name:", self.name)
         print("Roll Number:", self.roll_no)
         print("Marks:", self.marks)
+        print("-" * 20)
 
 
-class studentmanagementsystem:
+class StudentManagementSystem:
     def __init__(self):
-        self.studentsList = []
+        self.students_list = []
 
     def add_student(self, name, roll_no, marks):
+        if self.find_student(roll_no) is not None:
+            print(f"Student with Roll Number {roll_no} already exists.")
+            return False
         student = Student(name, roll_no, marks)
-        self.studentsList.append(student)
+        self.students_list.append(student)
         return True
 
     def display_students(self):
-        # if not self.students:
-        #     print("No student records found.")
-        #     return
-
-        for student in self.studentsList:
+        if not self.students_list:
+            print("No student records found.")
+            return
+        for student in self.students_list:
             student.display()
+
+    def find_student(self, roll_no):
+        for student in self.students_list:
+            if student.roll_no == roll_no:
+                return student
+        return None
 
 
 def main():
-    system = studentmanagementsystem()
+    system = StudentManagementSystem()
     system.add_student("sid", 1, 85)
     system.add_student("dom", 2, 30)
+
+    # Search for a specific student
+    found_student = system.find_student(1)
+    if found_student:
+        print("Student Found:")
+        found_student.display()
+    else:
+        print("Student not found.")
+
+    # Display all students
+    print("All Students:")
     system.display_students()
 
 
