@@ -76,7 +76,7 @@ d1 = dog(dog_name, dog_legs, dog_breed)
 print(f"the dog {d1.name} has {d1.no_of_legs} legs and is a {d1.breed}.")
 
 '''
-
+'''
 # use super class method
 
 class company:  # parent class
@@ -171,3 +171,33 @@ e = employee()
 e.person_info("abc", 30)
 e.company_info("Google", "bkc")
 e.employee_info("Python Programming", 70000)
+'''
+# hybrid inheritance
+
+class vehicle:    # base class
+    def vehicle_info(self):
+        print("inside vehicle class ")
+
+class car(vehicle):
+    def car_info(self):
+        print('inside car class')
+
+class bike(vehicle):
+    def bike_info(self):
+        print("inside bike class")
+
+# sport car can inherits properties of vechile and car
+class sportcar(car,bike):
+    def sportcar_info(self):
+        print("inside sportcar class")
+
+# create object
+s_car = sportcar()
+
+s_car.vehicle_info()
+s_car.car_info()
+s_car.bike_info()
+s_car.sportcar_info()
+
+
+# heirachial inheritance
