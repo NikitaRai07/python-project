@@ -147,3 +147,27 @@ s.family_info()
 s.father_info()
 s.mother_info()
 s.son_info()
+
+# multiple inheritance example
+class person:# parent class
+    def person_info(self,name,age):
+        print("inside person class")
+        print("name",name,"age",age)
+
+# parent class 2
+class company:
+  def company_info(self,company_name,location):
+      print("inside comany class")
+      print("name",company_name,"location",location)
+
+# child class
+class employee(person,company):
+    def employee_info(self,skill,salary):
+        print("inside employee class")
+        print("salary",salary,"skill",skill)
+
+# create object of employee
+e = employee()
+e.person_info("abc", 30)
+e.company_info("Google", "bkc")
+e.employee_info("Python Programming", 70000)
