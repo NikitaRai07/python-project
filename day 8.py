@@ -1,5 +1,5 @@
 # Employee management system  using menu  driven program
-
+'''
 class Employee:
     def __init__(self, emp_id,dept_name,emp_name,salary):
         self.emp_id = emp_id
@@ -104,3 +104,32 @@ def main():
 
 if __name__ == "__main__":
     main()
+'''
+# make a shpping cart program 
+
+products = {
+    1: {"name": "laptop", "price": 80000},
+    2: {"name": "mobile", "price": 20000},
+    3: {"name": "headphones", "price": 4000}
+}
+
+def calculate_total(cart):
+    total = 0
+    for item in cart:
+        product_id = item["product_id"]
+        quantity = item["quantity"]
+        if product_id in products:
+            total += products[product_id]["price"] * quantity
+        else:
+            print(f"Product ID {product_id} not found.")
+    return total
+
+
+cart = [
+    {"product_id": 1, "quantity": 1},  
+    {"product_id": 3, "quantity": 2}   
+]
+
+print("Total Bill:", calculate_total(cart))  
+
+
