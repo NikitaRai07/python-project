@@ -224,6 +224,7 @@ obj2.info()
 obj2.truck_info('Ford')
 
 '''
+'''
 # Encapsulation example
 
 class Student:
@@ -393,3 +394,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+'''
+# csv file handling
+
+import csv 
+
+with open("C:\\Users\\HP\\Documents\\college\\students.csv", newline="") as csvfile:
+    data = csv.reader(csvfile,delimiter = ',')
+    for row in data :
+        print(' '.join(row))
