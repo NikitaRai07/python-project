@@ -346,7 +346,7 @@ class StudentManagementSystem:
 
 def main():
     system = StudentManagementSystem()
-    # Pre-populating with your sample data
+    
     system.add_student("sid", 1, 85)
     system.add_student("dom", 2, 30)
 
