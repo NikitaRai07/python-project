@@ -116,20 +116,25 @@ products = {
 def calculate_total(cart):
     total = 0
     for item in cart:
-        product_id = item["product_id"]
-        quantity = item["quantity"]
-        if product_id in products:
-            total += products[product_id]["price"] * quantity
-        else:
-            print(f"Product ID {product_id} not found.")
+        pid = item["product_id"]
+        qty = item["quantity"]
+        total += products[pid]["price"] * qty
     return total
 
+cart = []
 
-cart = [
-    {"product_id": 1, "quantity": 1},  
-    {"product_id": 3, "quantity": 2}   
-]
+print("1. Laptop - 80000")
+print("2. Mobile - 20000")
+print("3. Headphones - 4000")
 
-print("Total Bill:", calculate_total(cart))  
+while True:
+    pid = int(input("\nEnter Product ID (0 to exit): "))
+    if pid == 0:
+        break
+    if pid in products:
+        qty = int(input("Enter quantity: "))
+        cart.append({"product_id": pid, "quantity": qty})
+    else:
+        print("Invalid ID")
 
-
+print("\nTotal Bill:", calculate_total(cart))
