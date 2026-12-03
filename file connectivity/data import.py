@@ -24,13 +24,19 @@ try:
    connection.commit()'''
 
 # ////////adding multiple rows /////
-   insert_query = """insert into departments (departmentid,departmentname , location) values(%s,%s,%s)"""
+   '''insert_query = """insert into departments (departmentid,departmentname , location) values(%s,%s,%s)"""
    values = [
    ("8","social media","mumbai"),
    ("9","pr","pune"),
    ("10","ngo","bangalore")
 ]
    cursor.executemany(insert_query,values)
+   connection.commit()'''
+
+# ////////update rows //////////
+
+   query = "update Employees set LastName = 'sharma' where FirstName ='Sneha'"
+   cursor.execute(query)
    connection.commit()
 
 except Error as e:
