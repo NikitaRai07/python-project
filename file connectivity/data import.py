@@ -13,12 +13,28 @@ try:
 
    if connection.is_connected():
       cursor = connection.cursor()
-      insert_query = "INSERT INTO Employees(FirstName,LastName,Email,Salary,Gender,DepartmentID) VALUES('virat','kohli','pqr@gmail.com',20000,'m',1)"
+      '''insert_query = "INSERT INTO Employees(FirstName,LastName,Email,Salary,Gender,DepartmentID) VALUES('virat','kohli','pqr@gmail.com',20000,'m',1)"
       cursor.execute(insert_query)
-      connection.commit()
+      connection.commit()'''
+   # /////////////adding new row in dept table using values /////////
+
+   '''insert_query = """insert into departments (departmentid,departmentname , location) values(%s,%s,%s)"""
+   values = ("7","comp","pune")
+   cursor.execute(insert_query,values)
+   connection.commit()'''
+
+# ////////adding multiple rows /////
+   insert_query = """insert into departments (departmentid,departmentname , location) values(%s,%s,%s)"""
+   values = [
+   ("8","social media","mumbai"),
+   ("9","pr","pune"),
+   ("10","ngo","bangalore")
+]
+   cursor.executemany(insert_query,values)
+   connection.commit()
 
 except Error as e:
-   print(f"Error occurred - {e}")
+ print(f"Error occurred - {e}")
 
 
 finally:
