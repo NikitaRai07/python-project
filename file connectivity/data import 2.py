@@ -23,6 +23,17 @@ try:
        values = ("8","AIML","5")
        cursor.execute(insert_query,values)
        connection.commit()  '''
+
+# ////////adding multiple rows /////
+    insert_query = """insert into Courses (course_id,course_name , credits) values (%s,%s,%s)"""
+    values = [
+   ("9","DSA","2"),
+   ("10","SQL","6"),
+   ("11","WT","3")
+]
+    cursor.executemany(insert_query,values)
+    connection.commit()
+
     
 except Error as e:
  print(f"Error occurred - {e}")
