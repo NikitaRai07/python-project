@@ -5,6 +5,8 @@ food_ratings = {"organic dog food": 2,"human food": 10}
 json.dumps(food_ratings)
 print(food_ratings )
 
+# making person into json using json dump but person type is dictionary 
+
 person  = {"name":"anikta",
            "isTall":"true",
            "hobbies":["eating","sleeping","traveling"],
