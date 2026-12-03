@@ -35,7 +35,17 @@ try:
 
 # ////////update rows //////////
 
-   query = "update Employees set LastName = 'sharma' where FirstName ='Sneha'"
+   '''query = "update Employees set LastName = 'sharma' where FirstName ='Sneha'"
+   cursor.execute(query)
+   connection.commit()'''
+
+# ////////delete rows//////////
+   # error foreign key constraint
+   parent_query = "delete from Employee_Project where EmployeeId = 1"
+   cursor.execute(parent_query)
+   connection.commit()
+
+   query = "delete from Employees where FirstName = 'rahul'"
    cursor.execute(query)
    connection.commit()
 
