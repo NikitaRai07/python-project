@@ -41,13 +41,20 @@ try:
 
 # ////////delete rows//////////
    # error foreign key constraint
+   '''
    parent_query = "delete from Employee_Project where EmployeeId = 1"
    cursor.execute(parent_query)
    connection.commit()
 
    query = "delete from Employees where FirstName = 'rahul'"
    cursor.execute(query)
-   connection.commit()
+   connection.commit()'''
+
+# //////////fetch all /////////
+   cursor.execute("select * from departments")
+   myresult = cursor.fetchall()
+   for data in myresult:
+      print (data)
 
 except Error as e:
  print(f"Error occurred - {e}")
