@@ -51,10 +51,20 @@ try:
    connection.commit()'''
 
 # //////////fetch all /////////
+   '''
    cursor.execute("select * from departments")
    myresult = cursor.fetchall()
    for data in myresult:
       print (data)
+   '''
+
+# //////////order by ////////////
+
+   query = "select * from Employees order by FirstName "
+   cursor.execute(query)
+   myresult = cursor.fetchall() 
+   for data in myresult:
+      print(data)
 
 except Error as e:
  print(f"Error occurred - {e}")
