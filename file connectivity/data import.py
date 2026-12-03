@@ -66,6 +66,24 @@ try:
    for data in myresult:
       print(data)
 
+
+# ///////////Join ////////////
+
+   query = """ select e.EmployeeID,
+                    e.FirstName , e.LastName ,
+                    p.ProjectID,
+                    p.ProjectName
+                    from employees e
+                    join employee_project ep
+                    on e.EmployeeID = ep.EmployeeID
+                    join projects p
+                    on p.ProjectID= ep.ProjectID;"""
+   cursor.execute(query)
+   myresult = cursor.fetchall()
+   for data in myresult:
+            print(data)
+
+
 except Error as e:
  print(f"Error occurred - {e}")
 
