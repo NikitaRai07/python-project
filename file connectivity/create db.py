@@ -7,17 +7,24 @@ try:
     connection = mysql.connector.connect(
         host = "localhost",
         user = "root",
-        password = "it@123"
+        password = "it@123",
+        database = "temporary_db"
     )
 
     if connection.is_connected():
         cursor = connection.cursor()
-    #    create db
-
-        cursor.execute("CREATE DATABASE IF NOT EXISTS temporary_db")
-        print("Database created successfully!")
+        
+    # create db
+        '''
+         cursor.execute("CREATE DATABASE IF NOT EXISTS temporary_db")
+         print("Database created successfully!")
 
         cursor.execute("use temporary_db")
+        '''
+    # Drop existing table
+        cursor.execute("DROP TABLE IF EXISTS users")
+        print("Table dropped successfully!")
+
 
         create_table_query =''' CREATE TABLE IF NOT EXISTS users (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -27,8 +34,8 @@ try:
         )'''
         
         
-    cursor.execute(create_table_query)
-    print("Table created successfully!")
+        cursor.execute(create_table_query)
+        print("Table crested successfully!")
 
 except Error as e:
  print(f"Error occurred - {e}")
