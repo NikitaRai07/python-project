@@ -1,6 +1,4 @@
-
 from maths_ops import calculate, add, sub, mul, div
-
 
 calculate()
 
