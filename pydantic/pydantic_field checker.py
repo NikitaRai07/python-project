@@ -37,7 +37,7 @@ from pydantic import BaseModel,EmailStr,Field
 class student(BaseModel):
     name: str = Field(min_length=3 , max_length=30)
     email: EmailStr
-    age:int =Field(gt =18,description="must be greater than 18")
+    age:int =Field(gte =18,description="must be greater than 18")# gte=greater than equal to
 
 
 item = student(
