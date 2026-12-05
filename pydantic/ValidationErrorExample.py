@@ -14,3 +14,13 @@ try:
 except ValidationError as e :
     print(e)
     '''
+# pydantic automatically validates and converts data
+user_data =  {
+    "age":"25", # string get converted to int
+     "email":"john@example.com",
+    "is_active" : "true" # string get converted  to boolean
+}
+
+user = User(** user_data) 
+print(user_data) # 25(as integer)
+print (user.model_dump())# clean dictionary output

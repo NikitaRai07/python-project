@@ -1,3 +1,4 @@
+# check if values is less than 100
 from pydantic import BaseModel,EmailStr,Field
 # install pip install 'pydantic[email]' first
 
