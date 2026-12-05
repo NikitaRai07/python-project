@@ -32,3 +32,15 @@ print(user_data) # 25(as integer)
 print (user.model_dump())# clean dictionary output
 
 '''
+# va;idation error
+from pydantic import BaseModel ,ValidationError
+
+class User(BaseModel):
+    id :int
+    name :str
+    is_active: bool = True
+
+try:
+    User (id = "abc",name="nikita")
+except ValidationError as e :
+    print(e)
