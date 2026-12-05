@@ -32,7 +32,7 @@ print(item.model_dump())
 '''
 
 # create student registration check field of name ,email,age
-
+'''
 from pydantic import BaseModel,EmailStr,Field
 class student(BaseModel):
     name: str = Field(min_length=3 , max_length=30)
@@ -43,8 +43,27 @@ class student(BaseModel):
 item = student(
     name= "swara",
     email = "abc@gamail.com",
-    age=20
+    age=18
 )
 
+print(item)
+print(item.model_dump())
+'''
+
+# create student registration check field of name ,email,age but take input from user
+from pydantic import BaseModel,EmailStr,Field
+class student(BaseModel):
+
+    name: str = Field(min_length=3 , max_length=30)
+    email: EmailStr
+    age:int =Field(ge =18,description="age must be greater than 18")# gte=greater than equal to
+
+ask = {
+    "name": input("Enter your name: "),
+    "email": input("Enter your email: "),
+    "age": input("Enter your age: ")
+}
+
+item = student(**ask)
 print(item)
 print(item.model_dump())
