@@ -12,6 +12,7 @@ item = product(title="laptop",price=999.56,contact_email="sales@gmail.com")
 
 '''
 # teacher example 
+'''
 from pydantic import BaseModel, EmailStr, Field
 
 class teacher(BaseModel):
@@ -20,9 +21,29 @@ class teacher(BaseModel):
     contact_email: EmailStr
 
 item = teacher(
-    name= "Sonal",
+    name= "Swara",
     salary= "12345",
     contact_email = "abc@gamail.com"
+)
+
+print(item)
+print(item.model_dump())
+
+'''
+
+# create student registration check field of name ,email,age
+
+from pydantic import BaseModel,EmailStr,Field
+class student(BaseModel):
+    name: str = Field(min_length=3 , max_length=30)
+    email: EmailStr
+    age:int =Field(gt =18,description="must be greater than 18")
+
+
+item = student(
+    name= "swara",
+    email = "abc@gamail.com",
+    age=20
 )
 
 print(item)
